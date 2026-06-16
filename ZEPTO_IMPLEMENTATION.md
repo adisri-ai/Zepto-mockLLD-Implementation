@@ -165,3 +165,40 @@
 | + placeOrder()       |
 +----------------------+
 ```
+# Design Patterns used  
+1. **Facade Design Pattern** : To encapsulate the complete application into to one single point of communication.
+   ```
+          // Facade - design pattern - the encapsulationm of all functionalities 
+          public class ZeptoApp{
+              private static ZeptoApp instance = null;
+              OrderManager orderManager;
+              ItemFactory ItemFactory;
+              private static ZeptoApp(){
+                  orderManager = OrderManager.getInstance();
+                  return;
+              }
+              public static ZeptoApp getInstance(){
+                  if(instance==null){
+                      instance = new ZeptoApp();
+                  }
+                  return instance;
+              }
+              public void openApp(){
+                  return;
+              }
+              public void closeApp(){
+                  return;
+              }
+              public void createCart(){
+                  return;
+              }
+              public void placeOrder(Order order){
+                  orderManager.placeOrder(order)
+              }
+              public void addItem(){
+                  return;
+              };
+              public void removeItem(){
+                  return;
+              };
+          }
