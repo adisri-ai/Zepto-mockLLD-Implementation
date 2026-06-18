@@ -202,3 +202,22 @@
                   return;
               };
           }
+2. **Singleton Design Pattern** : To avoid duplication of the order manager which is more reliable as a single enity.
+   ```
+             // Singleton - class: Only on Delivery Manager is needed to allot delivery partner
+          public class DeliveryManager{
+              private static DeliveryManager dev = null;
+              HashMap<DeliveryPartner , String> deliveryPartners;
+              LocationService locationService;
+              private static DeliveryManager(){
+                  deliveryPartners = new HashMap<>();
+                  locationService  = LocationService.getInstance();
+              }
+              public static getInstance(){
+                  if(dev == null) dev = new DeliveryManager();
+                  return dev;
+              }
+              public void allocateDeliveryPartners(Location loc){
+                  return;
+              }
+          }
