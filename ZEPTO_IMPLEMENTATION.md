@@ -221,3 +221,11 @@
                   return;
               }
           }
+3. **Factory Design Pattern**  : To encapsulate the creation of a new item for the end user.
+   ```
+          // Factory-design pattern for defining new items
+          public class ItemFactory{
+              public Item createItem(String itemNo , String itemName){
+                  return new Item(itemNo , itemName);
+              }
+          }
