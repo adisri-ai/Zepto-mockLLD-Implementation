@@ -229,3 +229,30 @@
                   return new Item(itemNo , itemName);
               }
           }
+4. **Strategy Design Pattern** : To define a blueprint for every strategy to be implemented for restoring of inventory.
+   ```
+          // Strategy-design pattern : Definining different strategies for replenishment of darkstores.
+          public interface ReplenishStrategy{
+              public boolean isReplenishNeeded(DarkStore ds);
+              public void perfromReplenish(DarkStore ds);
+          }
+          public class WeeklyReplenish implements ReplenishStrategy{
+              public boolean isReplenishNeeded(DarkStore ds){
+                  //logic code 
+                  return true;
+              }
+              public boolean perfromReplenish(DarkStore ds){
+                  //logic code 
+                  return;
+              }
+          }
+          public class ThresholdReplenish implements ReplenishStrategy{
+              public boolean isReplenishNeeded(DarkStore ds){
+                  //logic code 
+                  return true;
+              }
+              public boolean perfromReplenish(DarkStore ds){
+                  //logic code 
+                  return;
+              }
+          }
